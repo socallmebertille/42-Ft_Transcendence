@@ -1,0 +1,44 @@
+.pause-menu {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background: rgba(10, 10, 10, 0.95);
+	padding: 40px;
+	/* border-radius: 10px; */
+	box-shadow: 0 0 30px #00ffff;
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	align-items: center;
+	font-family: 'Press Start 2P', monospace;
+}
+
+.pause-title {
+	font-size: 20px;
+	color: #00ffff;
+	text-shadow: 0 0 8px #0ff;
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.arcade-button {
+	font-family: 'Press Start 2P', monospace;
+	background-color: #00ffff;
+	color: #000;
+	font-weight: bold;
+	padding: 10px 25px;
+	border: none;
+	/* border-radius: 5px; */
+	cursor: pointer;
+	box-shadow: 0 0 10px #00ffff;
+	transition: 0.2s;
+	text-transform: uppercase;
+	font-size: 10px;
+}
+
+.arcade-button:hover {
+	background-color: #0ff;
+	box-shadow: 0 0 20px #0ff;
+}

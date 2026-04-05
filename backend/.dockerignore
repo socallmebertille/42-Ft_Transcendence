@@ -1,0 +1,25 @@
+# 📦 Ne pas copier les dépendances locales
+node_modules
+dist
+
+# 🗑 Fichiers inutiles
+.DS_Store
+Thumbs.db
+*.log
+
+# 🧪 Tests (si présents un jour)
+*.test.*
+*.spec.*
+
+# 🧠 IDE et outils
+.vscode
+.idea
+
+# ⚙️ Git
+.git
+.gitignore
+
+# 🔐 Fichiers sensibles
+.env
+.env.local
+.env.test

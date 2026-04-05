@@ -1,0 +1,201 @@
+.pause-menu {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background: rgba(10, 10, 10, 0.95);
+	padding: 40px;
+	/* border-radius: 10px; */
+	box-shadow: 0 0 30px #00ffff;
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	align-items: center;
+	font-family: 'Press Start 2P', monospace;
+}
+
+.pause-title {
+	font-size: 20px;
+	color: #00ffff;
+	text-shadow: 0 0 8px #0ff;
+	margin-bottom: 20px;
+}
+
+.arcade-button {
+	font-family: 'Press Start 2P', monospace;
+	background-color: #00ffff;
+	color: #000;
+	font-weight: bold;
+	padding: 10px 25px;
+	border: none;
+	/* border-radius: 5px; */
+	cursor: pointer;
+	box-shadow: 0 0 10px #00ffff;
+	transition: 0.2s;
+	text-transform: uppercase;
+	font-size: 10px;
+}
+
+.arcade-button:hover {
+	background-color: #0ff;
+	box-shadow: 0 0 20px #0ff;
+}
+
+/* Bouton "Copy" plus stylé */
+#copy-btn {
+	background: #00faff;
+	color: #000;
+	border: none;
+	font-weight: bold;
+	font-family: 'Press Start 2P', sans-serif;
+	text-transform: uppercase;
+	font-size: 0.75rem;
+	padding: 8px 22px;
+	/* border-radius: 4px; */
+	box-shadow: 0 0 6px #00faff, 0 0 12px #00faff;
+	transition: all 0.2s ease;
+	cursor: pointer;
+	margin: 0 auto;
+	display: block;
+	margin: 0 auto;
+}
+
+#copy-btn:hover {
+	box-shadow: 0 0 10px #00faff, 0 0 20px #00faff;
+}
+
+
+/* Message "copié" stylé */
+#copied-msg {
+	color: #00ff88;
+	font-size: 0.8rem;
+	font-weight: bold;
+	font-family: 'Press Start 2P', sans-serif;
+	text-shadow: 0 0 5px #00ff88;
+	margin-top: 6px;
+	animation: fadeInOut 1.5s ease;
+}
+
+/* Animation "copié !" */
+@keyframes fadeInOut {
+	0%   { opacity: 0; transform: translateY(-5px); }
+	10%  { opacity: 1; transform: translateY(0); }
+	90%  { opacity: 1; }
+	100% { opacity: 0; transform: translateY(-5px); }
+}
+
+.game-id-container {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	position: relative;
+}
+
+#game-id-input {
+	font-family: 'Press Start 2P', monospace;
+	background-color: rgba(0, 0, 0, 0.9);
+	color: #00ffff;
+	padding: 12px 16px;
+	border: 2px solid #00ffff;
+	/* border-radius: 5px; */
+	box-shadow: 0 0 12px #00ffff;
+	outline: none;
+	font-size: 10px;
+	text-align: center;
+	text-transform: uppercase;
+	transition: all 0.2s ease-in-out;
+	width: 220px;
+}
+
+#game-id-input::placeholder {
+	color: #00ffff88;
+	text-shadow: 0 0 4px #00ffff;
+}
+
+#game-id-input:focus {
+	box-shadow: 0 0 20px #00ffff, 0 0 10px #00ffff inset;
+	background-color: #000;
+}
+
+/* Deroulement contact pour joueur distant */
+.invite-menu {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin-top: 8px;
+	background-color: var(--bg-color);
+	border: var(--border-arcade);
+	box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+	min-width: 200px;
+	z-index: 999;
+	display: flex;
+	padding: 10px;
+}
+
+.invite-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	color: #cccccc;
+	text-decoration: none;
+	transition: var(--transition-fast);
+	font-family: var(--font-arcade);
+	font-size: 12px;
+	border: none;
+	background: none;
+	cursor: pointer;
+	width: auto;
+	/* text-align: left; */
+	border-bottom: 1px solid #008888;
+}
+
+.invite-container {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	position: relative;
+}
+
+.invite-btn {
+	display: none;
+}
+
+.select-button {
+	background: transparent;
+	border: var(--border-arcade);
+	color: var(--primary-color);
+	cursor: pointer;
+	transition: var(--transition-fast);
+	font-family: var(--font-arcade);
+	box-shadow: var(--shadow-arcade);
+	display: flex;
+	align-items: center;
+	padding: 10px 20px;
+	/* font-size: 12px; */
+}
+
+.select-button:hover{
+	background-color: var(--primary-color);
+	color: var(--bg-color);
+	box-shadow: var(--shadow-arcade-hover);
+}
+
+.join-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	color: #cccccc;
+	text-decoration: none;
+	transition: var(--transition-fast);
+	font-family: var(--font-arcade);
+	font-size: 12px;
+	border: none;
+	background: none;
+	cursor: pointer;
+	width: auto;
+	/* text-align: left; */
+	border-bottom: 1px solid #008888;
+}

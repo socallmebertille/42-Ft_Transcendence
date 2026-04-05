@@ -1,0 +1,332 @@
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 2px 20px;
+	background: rgba(0, 0, 0, 0.8);
+	/* background: rgb(249, 247, 247);  POUR LES TEST */
+	border-bottom: 3px solid rgb(128, 230, 255);
+	font-family: var(--font-arcade);
+	font-size: 12px;
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	max-height: 120px;
+	overflow: visible;
+}
+
+.header-content {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	position: relative;
+}
+
+/* === Titre WELCOME ET PONG === */
+.game-title {
+	display: flex;
+	align-items: center;
+	font-family: var(--font-arcade);
+	font-size: 4rem;
+	font-weight: bold;
+	color: var(--primary-color);
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+.brand-link:hover {
+	color: var(--secondary-color);
+}
+
+.dropdown-item:hover {
+	color: var(--primary-color);
+	background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* === Logo et identité === */
+.brand-link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--primary-color);
+	text-decoration: none;
+	transition: var(--transition-fast);
+}
+
+.brand-logo {
+	height: 90px;
+	width: 90px;
+	filter: drop-shadow(0 0 10px var(--primary-color));
+	transition: var(--transition-fast);
+}
+
+.brand-logo:hover {
+	filter: drop-shadow(0 0 15px var(--primary-color));
+}
+
+.logo {
+	padding: 8px 12px;
+	border: 1px solid var(--primary-color);
+	color: var(--primary-color);
+	font-weight: bold;
+	font-size: 10px;
+	text-shadow: var(--shadow-arcade);
+	box-shadow: var(--shadow-arcade);
+}
+
+/* === Navigation === */
+.main-nav {
+	display: none;
+	align-items: center;
+	gap: 40px;
+}
+
+/* === Navigation dropdown === */
+
+.dropdown-item {
+	display: block;
+	padding: 12px 16px;
+	color: #cccccc;
+	text-decoration: none;
+	transition: var(--transition-fast);
+	font-family: var(--font-arcade);
+	font-size: 12px;
+	border-bottom: 1px solid #333333;
+}
+
+.dropdown-item:last-child {
+	border-bottom: none;
+}
+
+.dropdown-item:hover {
+	color: var(--primary-color);
+	background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* === Menu utilisateur === */
+.user-menu {
+	position: relative;
+}
+
+.username {
+	display: none;
+}
+
+.dropdown-menu {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin-top: 8px;
+	background-color: var(--bg-color);
+	border: var(--border-arcade);
+	box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+	min-width: 200px;
+	z-index: 999;
+}
+
+.dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	color: #cccccc;
+	text-decoration: none;
+	transition: var(--transition-fast);
+	font-family: var(--font-arcade);
+	font-size: 12px;
+	border: none;
+	background: none;
+	cursor: pointer;
+	width: auto;
+	text-align: left;
+}
+
+.dropdown-item.logout {
+	width: 100%;
+	color: var(--error-color);
+	border-top: 1px solid #333333;
+}
+
+
+.dropdown-item.logout:hover {
+	color: #ff6666;
+}
+
+
+/* === Language Selector === */
+.language-selector {
+	position: relative;
+}
+/* Boutons langue + user style néon */
+.language-button,
+.user-button {
+	background: rgba(0,0,0,0.35);
+	border: 1px solid transparent;
+	border-image: linear-gradient(90deg, #ff70ff, #66ffff) 1;
+	color: #66ffff;
+	cursor: pointer;
+	font-family: var(--font-arcade);
+	padding: 10px 18px;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	transition: all 0.2s ease-in-out;
+	box-shadow:
+		0 0 6px rgba(255, 112, 255, 0.6),
+		0 0 6px rgba(102, 255, 255, 0.6);
+}
+
+/* État hover : inversion des couleurs + halo renforcé */
+.language-button:hover,
+.user-button:hover {
+	background: linear-gradient(90deg, #ff70ff, #66ffff);
+	color: #000;
+	box-shadow:
+		0 0 8px rgba(255, 112, 255, 0.9),
+		0 0 8px rgba(102, 255, 255, 0.9);
+}
+
+/* Petit effet “pressé” */
+.language-button:active,
+.user-button:active {
+	transform: scale(0.96);
+}
+
+
+
+.dropdown-arrow {
+	font-size: 10px;
+	transition: transform var(--transition-fast);
+}
+
+.language-dropdown {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin-top: 8px;
+	background-color: var(--bg-color);
+	border: var(--border-arcade);
+	box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+	min-width: 160px;
+	z-index: 999;
+}
+
+.language-item {
+	display: block;
+	width: 100%;
+	padding: 12px 16px;
+	color: #cccccc;
+	background: none;
+	border: none;
+	text-decoration: none;
+	transition: var(--transition-fast);
+	font-family: var(--font-arcade);
+	font-size: 11px;
+	cursor: pointer;
+	text-align: left;
+	border-bottom: 1px solid #333333;
+}
+
+.language-item:last-child {
+	border-bottom: none;
+}
+
+.language-item:hover {
+	color: var(--primary-color);
+	background-color: rgba(0, 255, 255, 0.1);
+}
+
+/* === Header Actions === */
+.header-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+/* === Media queries === */
+@media (min-width: 640px) {
+	.username {
+		display: block;
+	}
+}
+
+@media (min-width: 768px) {
+	.main-nav {
+		display: flex;
+	}
+
+	.mobile-nav {
+		display: none;
+	}
+}
+
+@media (max-width: 768px) {
+	.header {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 12px 16px;
+		font-size: 10px;
+		min-height: 60px;
+	}
+
+	.header-content {
+		flex-direction: row;
+		align-items: center;
+	}
+
+
+	.brand-logo {
+		height: 35px;
+	}
+
+	.logo {
+		font-size: 8px;
+		padding: 6px 8px;
+	}
+
+	.nav-link {
+		font-size: 12px;
+		padding: 10px 12px;
+	}
+}
+
+
+
+.neon-title {
+	line-height: 1;
+	letter-spacing: 0.03em;
+	background: linear-gradient(90deg, #ff70ff 0%, #66ffff 100%);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	filter:
+		drop-shadow(0 0 3px #ffcd1b)
+		drop-shadow(0 0 3px #ffcd1b);
+}
+
+.neon-title span {
+	position: relative;
+	display: inline-block;
+	padding: 2px 8px 4px;
+	text-transform: uppercase;
+}
+
+.neon-title span::before {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, #ff70ff 0%, #66ffff 100%);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	/* Blur réduit pour plus de netteté mais garder le halo */
+	filter: blur(0.5px) brightness(2.1);
+	opacity: 0.5;
+}
+
+
+.neon-title span {
+	animation: neonFlickerSoft 6s infinite;
+}
+

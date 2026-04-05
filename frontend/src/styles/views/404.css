@@ -1,0 +1,373 @@
+/* =========================
+   404 — Neon Arcade (clean)
+   ========================= */
+
+/* ——— 1) Layout racine ——— */
+.not-found-container {
+  /* Tunables */
+  --grid-size: 50px;
+  --grid-blur: 0.3px;
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+
+  /* Centre le bloc */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ——— 2) Arrière-plans: grille TRON + particules ——— */
+.tron-grid,
+.particles,
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* ne bloque pas les clics */
+}
+
+.tron-grid { z-index: 1; }
+.particles { z-index: 2; }
+.scanlines { z-index: 5; }
+
+/* Grille */
+.grid-lines { position: absolute; inset: 0; filter: blur(var(--grid-blur)); }
+.grid-lines.horizontal {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent calc(var(--grid-size) - 1px),
+    var(--primary-color) var(--grid-size),
+    var(--primary-color) calc(var(--grid-size) + 1px),
+    transparent calc(var(--grid-size) + 2px)
+  );
+  animation: gridMoveHorizontal 20s linear infinite;
+  box-shadow: 0 0 15px var(--primary-color), 0 0 30px var(--primary-color), 0 0 45px var(--primary-color);
+}
+
+.grid-lines.vertical {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(var(--grid-size) - 1px),
+    var(--yellow-404) var(--grid-size),
+    var(--yellow-404) calc(var(--grid-size) + 1px),
+    transparent calc(var(--grid-size) + 2px)
+  );
+  animation: gridMoveVertical 15s linear infinite;
+  box-shadow: 0 0 15px var(--primary-color), 0 0 30px var(--primary-color), 0 0 45px var(--primary-color);
+}
+
+/* Particules */
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  filter: blur(var(--grid-blur));
+  animation: particleFloat 10s linear infinite;
+  box-shadow:
+    0 0 8px var(--primary-color),
+    0 0 16px var(--primary-color),
+    0 0 24px var(--primary-color),
+    0 0 32px var(--primary-color);
+}
+
+/* Variantes de couleur/vitesse */
+.particle:nth-child(odd) {
+  animation-duration: 15s;
+  background: var(--pink-404);
+  box-shadow: 0 0 8px var(--pink-404), 0 0 16px var(--pink-404), 0 0 24px var(--pink-404), 0 0 32px var(--pink-404);
+}
+.particle:nth-child(3n) {
+  background: var(--secondary-color);
+  box-shadow: 0 0 8px var(--secondary-color), 0 0 16px var(--secondary-color), 0 0 24px var(--secondary-color), 0 0 32px var(--secondary-color);
+}
+.particle:nth-child(4n) {
+  background: var(--green-404);
+  box-shadow: 0 0 8px var(--green-404), 0 0 16px var(--green-404), 0 0 24px var(--green-404), 0 0 32px var(--green-404);
+}
+
+/* Positions initiales (8 particules) */
+.particle:nth-child(1) { top:10%; left:10%; animation-delay:0s; }
+.particle:nth-child(2) { top:20%; left:80%; animation-delay:2s; }
+.particle:nth-child(3) { top:60%; left:20%; animation-delay:4s; }
+.particle:nth-child(4) { top:80%; left:70%; animation-delay:6s; }
+.particle:nth-child(5) { top:30%; left:90%; animation-delay:8s; }
+.particle:nth-child(6) { top:70%; left:5%;  animation-delay:1s; }
+.particle:nth-child(7) { top:40%; left:60%; animation-delay:3s; }
+.particle:nth-child(8) { top:90%; left:30%; animation-delay:5s; }
+
+/* ——— 3) Contenu ——— */
+.error-content {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  max-width: 580px;
+}
+
+.error-code { margin-bottom: 40px; }
+
+/* Glitch du code */
+.glitch {
+  display: inline-block;
+  position: relative;
+  font-size: clamp(90px, 12vw, 230px);
+  font-weight: bold;
+  color: var(--primary-color);
+  filter: blur(var(--grid-blur));
+  text-shadow:
+    0 0 8px var(--primary-color),
+    0 0 16px var(--primary-color),
+    0 0 32px var(--primary-color),
+    0 0 64px var(--primary-color),
+    0 0 128px var(--primary-color);
+  animation: glitch 2s infinite;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute; inset: 0;
+}
+.glitch::before {
+  color: var(--pink-404);
+  animation: glitch-1 0.5s infinite;
+  text-shadow: 0 0 8px var(--pink-404), 0 0 16px var(--pink-404), 0 0 32px var(--pink-404), 0 0 64px var(--pink-404);
+}
+.glitch::after {
+  color: var(--secondary-color);
+  animation: glitch-2 0.5s infinite;
+  text-shadow: 0 0 8px var(--secondary-color), 0 0 16px var(--secondary-color), 0 0 32px var(--secondary-color), 0 0 64px var(--secondary-color);
+}
+
+/* Messages */
+.error-messages { margin: 40px 0; }
+.error-title {
+  font-size: clamp(22px, 2.5vw, 28px);
+  color: var(--primary-color);
+  margin-bottom: 16px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 8px var(--primary-color), 0 0 16px var(--primary-color), 0 0 32px var(--primary-color), 0 0 64px var(--primary-color);
+  animation: pulseNeon 2s infinite;
+}
+.error-subtitle {
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--pink-404);
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px var(--pink-404), 0 0 10px var(--pink-404), 0 0 20px var(--pink-404);
+}
+
+/* ——— 4) Actions ——— */
+.action-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.btn-home {
+  display: flex; align-items: center; gap: 15px;
+  padding: 25px 50px;
+  border: 4px solid var(--primary-color);
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--primary-color);
+  text-decoration: none;
+  font-family: var(--font-arcade);
+  font-size: 18px; font-weight: bold; letter-spacing: 2px;
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+  box-shadow: 0 0 25px var(--primary-color), 0 0 50px var(--primary-color), inset 0 0 25px rgba(0,255,255,0.1);
+  animation: buttonGlow 3s infinite alternate;
+}
+.btn-home:hover {
+  background: rgba(0, 255, 255, 0.15);
+  color: var(--arcade-white);
+  border-color: var(--arcade-white);
+  box-shadow: 0 0 40px var(--primary-color), 0 0 80px var(--primary-color), 0 0 120px var(--primary-color), inset 0 0 40px rgba(0,255,255,0.3);
+  transform: translateY(-5px) scale(1.05);
+  text-shadow: 0 0 10px var(--arcade-white), 0 0 20px var(--primary-color), 0 0 40px var(--primary-color);
+}
+.btn-home::before {
+  content: "";
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--shadow-404), transparent);
+  transition: left 0.5s;
+}
+.btn-home:hover::before { left: 100%; }
+
+.btn-text { font-weight: bold; letter-spacing: 3px; }
+.btn-icon {
+  font-size: 24px;
+  animation: iconPulse 2s infinite;
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor;
+}
+
+/* ——— 5) Overlay CRT ——— */
+.scanlines {
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--shadow-404) 2px, var(--shadow-404) 4px);
+  animation: scanlines 0.1s linear infinite;
+}
+
+/* ——— 6) Responsive ——— */
+@media (max-width: 768px) {
+  .action-buttons { flex-direction: column; align-items: center; }
+  .btn-home { width: 100%; max-width: 320px; padding: 20px 30px; font-size: 16px; }
+  .btn-icon { font-size: 20px; }
+}
+
+/* ——— 7) Animations ——— */
+@keyframes gridMoveHorizontal {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(var(--grid-size)); }
+}
+@keyframes gridMoveVertical {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(var(--grid-size)); }
+}
+
+@keyframes particleFloat {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 3px); }
+  40% { transform: translate(-3px, -3px); }
+  60% { transform: translate(3px, 3px); }
+  80% { transform: translate(3px, -3px); }
+  100% { transform: translate(0); }
+}
+@keyframes glitch-1 {
+  0% { clip: rect(42px, 9999px, 44px, 0); }
+  25% { clip: rect(12px, 9999px, 24px, 0); }
+  50% { clip: rect(85px, 9999px, 90px, 0); }
+  75% { clip: rect(40px, 9999px, 66px, 0); }
+  100% { clip: rect(25px, 9999px, 30px, 0); }
+}
+@keyframes glitch-2 {
+  0% { clip: rect(65px, 9999px, 69px, 0); }
+  25% { clip: rect(15px, 9999px, 20px, 0); }
+  50% { clip: rect(90px, 9999px, 95px, 0); }
+  75% { clip: rect(35px, 9999px, 45px, 0); }
+  100% { clip: rect(70px, 9999px, 80px, 0); }
+}
+
+@keyframes buttonGlow {
+  0%   { box-shadow: 0 0 25px var(--primary-color), 0 0 50px var(--primary-color), inset 0 0 25px rgba(0,255,255,0.1); }
+  100% { box-shadow: 0 0 35px var(--primary-color), 0 0 70px var(--primary-color), 0 0 105px var(--primary-color), inset 0 0 35px rgba(0,255,255,0.2); }
+}
+@keyframes iconPulse {
+  0%,100% { transform: scale(1);   text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor; }
+  50%     { transform: scale(1.1); text-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 60px currentColor; }
+}
+@keyframes pulseNeon {
+  0%,100% { text-shadow: 0 0 8px var(--primary-color), 0 0 16px var(--primary-color), 0 0 32px var(--primary-color), 0 0 64px var(--primary-color); }
+  50%     { text-shadow: 0 0 4px var(--primary-color), 0 0 8px var(--primary-color), 0 0 16px var(--primary-color), 0 0 32px var(--primary-color); }
+}
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(4px); }
+}
+
+
+/* =========================
+   Responsive tuning
+   ========================= */
+
+/* — Tablet ≤ 1024px */
+@media (max-width: 1024px) {
+  .not-found-container { --grid-size: 44px; }
+  .error-content { max-width: 520px; }
+  .action-buttons { gap: 16px; margin: 30px 0; }
+  .btn-home { padding: 22px 40px; font-size: 17px; }
+  .particle { width: 3.5px; height: 3.5px; }
+}
+
+/* — Phone ≤ 768px */
+@media (max-width: 768px) {
+  .not-found-container {
+    padding: clamp(1rem, 4vw, 1.5rem);
+    --grid-size: 40px;
+    --grid-blur: 0.25px;
+  }
+  .error-content { max-width: min(92vw, 520px); }
+  .error-messages { margin: 28px 0; }
+  .action-buttons { flex-direction: column; align-items: center; gap: 14px; }
+  .btn-home { width: 100%; max-width: 320px; padding: 18px 28px; font-size: 16px; }
+  .btn-icon { font-size: 20px; }
+
+  /* alléger l’arrière-plan */
+  .scanlines { opacity: 0.15; }
+  .grid-lines.horizontal,
+  .grid-lines.vertical { box-shadow: none; }
+
+  /* conserver ~12 particules max */
+  #particles-container .particle:nth-child(n+13) { display: none; }
+  #particles-container .particle { width: 3px; height: 3px; }
+}
+
+/* — Small phones ≤ 480px */
+@media (max-width: 480px) {
+  .not-found-container { --grid-size: 36px; }
+  .error-code { margin-bottom: 28px; }
+  .error-messages { margin: 22px 0; }
+  .btn-home { padding: 16px 24px; font-size: 15px; letter-spacing: 1.5px; }
+  .scanlines { opacity: 0.1; }
+}
+
+/* — Very small height (landscape mobiles, tiny windows) */
+@media (max-height: 700px) {
+  .not-found-container { padding: clamp(0.75rem, 2.5vw, 1rem); }
+  .error-code { margin-bottom: 22px; }
+  .error-messages { margin: 18px 0; }
+  /* Limiter l’encombrement visuel */
+  .scanlines { display: none; }
+  #particles-container .particle:nth-child(n+9) { display: none; }
+}
+
+/* — Ultra-wide desktop ≥ 1440px */
+@media (min-width: 1440px) {
+  .not-found-container { --grid-size: 60px; }
+  .error-content { max-width: 680px; }
+  .btn-home { padding: 28px 54px; font-size: 19px; }
+}
+
+/* — Orientation-specific tweaks */
+@media (orientation: landscape) and (max-height: 480px) {
+  .glitch { font-size: clamp(72px, 14vh, 120px); }
+  .error-title { font-size: clamp(18px, 3vh, 22px); }
+  .error-subtitle { font-size: clamp(14px, 2.6vh, 18px); }
+}
+
+/* — Safe areas (iOS notch) */
+.not-found-container {
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(1rem, 2vw, 2rem));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(1rem, 2vw, 2rem));
+}
+
+/* — Accessibility: low motion */
+@media (prefers-reduced-motion: reduce) {
+  .grid-lines.horizontal,
+  .grid-lines.vertical,
+  .scanlines,
+  .glitch,
+  .glitch::before,
+  .glitch::after,
+  .btn-home,
+  .btn-icon,
+  #particles-container .particle {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

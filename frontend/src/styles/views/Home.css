@@ -1,0 +1,611 @@
+/* === Layout général === */
+.home-container {
+	position: relative;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	background: var(--bg-color);
+}
+
+/* === Menu d’accueil === */
+.welcome-menu2 {
+	box-shadow: 0 0 32px #55a2ba;
+	border: 2px solid var(--accent, #00bcd4);
+	border-radius: 16px;
+	border: 1px solid var(--primary-color);
+	padding: 3rem;
+	text-align: center;
+	position: relative;
+	z-index: 1;
+	opacity: 0.9;
+	transition: all 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+	/* height: 400px;
+	width: 300px; */
+	border-radius: 16px;
+}
+
+.welcome-menu {
+	background: linear-gradient(135deg, #1a1840 40%, #6dd5ed 70%, #d94fff 100%);
+	box-shadow: 0 8px 32px rgba(0, 255, 255, 0.3);
+	box-shadow: 0 0 32px #55a2ba;
+	border-radius: 0;
+	border: 1px solid var(--primary-color);
+	padding: 3rem;
+	text-align: center;
+	position: relative;
+	z-index: 1;
+	opacity: 0.9;
+	transition: all 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+	/* height: 400px;
+	width: 300px; */
+	border-radius: 16px;
+}
+
+.welcome-menu-signUP {
+	background: linear-gradient(135deg, #1a1840 40%, #6dd5ed 70%, #d94fff 100%);
+	box-shadow: 0 8px 32px rgba(0, 255, 255, 0.3);
+	border-radius: 16px;
+	border: 1px solid var(--primary-color);
+	padding: 1.5rem 2rem; /* padding réduit */
+	text-align: center;
+	position: relative;
+	z-index: 1;
+	opacity: 0.92;
+	margin: 0 auto;
+	transition: all 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+	margin-top: 3.5rem;
+}
+.welcome-menu-signUP h2,
+.welcome-menu-signUP .game-title {
+  font-size: 1.5rem; /* titre plus petit */
+}
+
+.welcome-bg-canvas {
+	position: absolute;
+	top: 0%;
+	width: 100vw;
+	height: 90vh;
+	z-index: 0;
+	/* pointer-events: none; */
+}
+
+.page-wrapper {
+	display: flex;
+	/* justify-content: center; */
+	align-items: center;
+	min-height: 70vh;
+}
+
+.center-content {
+	justify-content: center;
+}
+
+/* === USER === */
+.input-arcade{
+	padding: 5px;
+	min-width: 80px;
+	border: 1px solid var(--primary-color);
+	background: transparent;
+	color: var(--primary-color);
+	font-family: var(--font-arcade);
+	font-size: small;
+}
+
+/* === Boutons unifiés === */
+.action-buttons {
+	display: flex;
+	gap: 1.5rem;
+	justify-content: center;
+}
+/******TOUS LES BOUTONS******/
+.btn {
+	padding: 1rem 2rem;
+	min-width: 120px;
+	border: 2px solid var(--primary-color);
+	background: transparent;
+	color: var(--primary-color);
+	font-family: var(--font-arcade);
+	font-size: small;
+	border-radius: 1px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	font-weight: 600;
+}
+
+.btn:hover {
+	background: var(--primary-color);
+	color: white;
+	transform: translateY(-2px);
+}
+
+/****** BOUTONS BACK(retour)******/
+.btn-back {
+	border: 2px solid var(--back-color);
+	color: var(--back-color);
+}
+.btn-back:hover {
+	background: var(--back-color);
+	color: var(--pink-color);
+	transform: translateY(-2px);
+}
+
+/****** BOUTONS LOGIN******/
+
+#welcome-login-btn:hover {
+	color: var(--pink-color);
+}
+
+/****** BOUTONS SIGN UP******/
+#welcome-register-btn:hover {
+	background: var(--back-color);
+}
+
+#welcome-register-btn:hover {
+	color: var(--pink-color);
+}
+/********************************/
+
+.form-error {
+	color: var(--error-color);
+	font-weight: bold;
+	margin-bottom: 0.5rem;
+	text-align: center;
+}
+
+.input-arcade-file {
+	font-family: var(--font-arcade);
+	color: var(--primary-color);
+	background: #1e1e1e;
+	border: 2px solid var(--accent, #00bcd4);
+	padding: 1rem 0.8rem 1.2rem;
+	border-radius: 10px;
+	width: 60%;
+	cursor: pointer;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-arcade-file:hover,
+.input-arcade-file:focus-visible {
+	border-color: var(--accent-hover, #03d1eb);
+	box-shadow: 0 0 6px var(--accent-hover, #03d1eb);
+	outline: none;
+}
+
+#login {
+	margin-bottom: 10px;
+}
+#login-btn:hover {
+	color: var(--pink-color);
+}
+/*                      profile page              */
+
+.avatar-logo {
+width:  var(--avatar-size);
+height: var(--avatar-size);
+border-radius: 50%;
+object-fit: cover;
+border: 2px solid var(--accent, #00bcd4);
+display: block;
+margin: 0 auto;
+flex-shrink: 0;
+box-shadow: 0 0 24px #00ffe7cc, 0 0 8px #ff00cc88;
+transition: box-shadow 0.2s;
+}
+.avatar-logo:hover {
+  box-shadow: 0 0 48px #ff00cc, 0 0 24px #00ffe7;
+}
+
+
+.avatar-picker {
+  --avatar-size: 150px;
+  margin-bottom: 1.75rem;
+}
+
+.avatar-margin {
+	margin-top: 4rem;
+}
+
+
+
+
+.profile-layout {
+	display: flex;
+	gap: 8rem;
+	max-width: 1400px;
+	max-height: fit-content;
+	margin: 0 auto;
+	border-radius: 24px;
+	padding: 1rem 4rem;
+	margin-top: 4rem;
+}
+
+.user-wrapper {
+	display: flex;
+	justify-content: center;
+	gap: 10rem;
+	align-items: baseline;
+	margin-top: 4rem;
+	align-content: baseline;
+}
+
+.profile-right {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+.side-box {
+	min-height: 180px;
+	box-shadow: 0 0 32px #55a2ba;
+	border: 2px solid var(--accent, #00bcd4);
+	border-radius: 16px;
+	color: var(--text-primary, #c3eaff);
+	font-family: var(--font-arcade, "Press Start 2P", monospace);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: box-shadow 0.2s, border-color 0.2s;
+	flex-direction: column;
+	min-width: 700px; /* Largeur minimale */
+	width: 100%;      /* Occupera toute la largeur disponible */
+	max-width: 500px; /* Tu peux aussi fixer une largeur maximale */
+}
+.side-box:hover {
+	box-shadow: 0 0 32px #ff00cc, 0 0 24px #00ffe7;
+	border-color: #ff00cc;
+}
+
+@media (max-width: 900px) {
+	.profile-layout {
+		flex-direction: column;
+		padding: 0.5rem;
+		border-radius: 12px;
+	}
+	.profile-left, .profile-right {
+		padding: 2rem 1rem
+	}
+	.side-box {
+		min-width: 300px;
+		padding: 1.2rem 1rem;
+		font-size: 1.1rem;
+	}
+}
+
+
+
+
+/* --------- Bouton « Browse… » custom --------- */
+
+/* Chrome, Edge, Firefox ≥112 */
+.hidden-file-input::file-selector-button,
+.hidden-file-input::-webkit-file-upload-button {   /* Safari / vieux Firefox */
+	font-family: var(--font-arcade, "Press Start 2P", monospace);
+	font-size: 0.75rem;
+
+	color: var(--bg-dark, #0a0f1a);          /* texte foncé */
+	background: var(--accent, #00bcd4);      /* cyan néon */
+	border: 2px solid var(--accent, #00bcd4);
+	border-radius: 6px;
+
+	padding: 0.5rem 1rem;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+}
+
+.hidden-file-input::file-selector-button:hover,
+.hidden-file-input::-webkit-file-upload-button:hover {
+	background: var(--bg-dark, #0a0f1a);      /* inversion sur hover */
+	color: var(--accent, #00bcd4);
+}
+
+.input-arcade{
+	background-color: #0a0f1a;
+}
+
+/* .home-canvas {
+	width: 100%;
+	height: 100%;
+} */
+
+.custom-cursor {
+	cursor: url('/assets/img/cursor1.png'), auto;
+}
+
+/* bouton slider 2FA*/
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 45px;
+  height: 28px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--arcade-bg, #0a0f1a);
+  border: 3px solid var(--arcade-accent, #ff00cc);
+  transition: background 0.2s, border 0.2s;
+  border-radius: 8px;
+  box-shadow: 0 0 8px var(--arcade-primary, #00ffe7);
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px; width: 14px;
+  left: 3px; bottom: 2.5px;
+  background-color: var(--arcade-primary, #00ffe7);
+  border: 2px solid var(--arcade-accent, #ff00cc);
+  border-radius: 8px;
+  transition: .2s;
+  box-shadow: 0 0 8px var(--arcade-accent, #ff00cc);
+}
+.switch input:checked + .slider {
+  background-color: var(--arcade-accent, #ff00cc);
+  border-color: var(--arcade-primary, #00ffe7);
+}
+.switch input:checked + .slider:before {
+  transform: translateX(16px);
+  background: var(--arcade-primary, #00ffe7);
+  border-color: var(--arcade-primary, #00ffe7);
+  box-shadow: 0 0 12px var(--arcade-primary, #00ffe7);
+}
+
+.form-group-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+
+.label-2fa {
+  color: var(--primary-color, #00ffff);
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px #00ffff77;
+}
+
+.toggle-label {
+  font-family: var(--font-arcade, "Press Start 2P", monospace);
+  font-size: 1rem;
+  min-width: 32px;
+  letter-spacing: 1px;
+  color: #666;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.toggle-on {
+  color: var(--primary-color, #00ffff);
+  text-shadow: 0 0 10px #00ffff77;
+}
+.toggle-off {
+  color: #666;
+  text-shadow: none;
+}
+
+/* === 2FA Modal User View=== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 1000;
+  background: rgba(0,0,0,.65);
+}
+
+.modal-content h2 {
+  color: var(--primary-color);
+  font-size: 1.8rem; /* plus grand */
+  margin-bottom: 1.5rem;
+
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column; /* empile les boutons */
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.modal-content {
+  width: min(860px, 92vw);
+  max-width: none;
+  padding: 2rem 2.2rem;
+  text-align: center;
+}
+
+/* éléments internes */
+.modal-content .qrcode-img {
+  width: 300px;
+  height: auto;
+  margin: 1rem auto 1.25rem;
+}
+
+.modal-content .input-arcade {
+  width: 380px;
+  height: 40px;
+  max-width: 90%;
+  margin: .75rem auto 1rem;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.btn-cancel {
+  background-color: #ff4444;
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  border: 2px solid #cc0000;
+  padding: 6px 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-cancel:hover {
+  background-color: #cc0000;
+  border-color: #990000;
+}
+
+/*********3D**********/
+
+.home-container-3D {
+	width: 100%;
+	height: 100vh;
+	/* overflow: hidden; */
+	background-color: black;
+}
+
+.home-canvas {
+	width: 100%;
+	height: 100%;
+	/* display: block; */
+	/* border: 2px solid red; */
+}
+
+
+.form-group-myprofile {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 2rem;
+}
+
+
+/********.  RGPD  ***********/
+/* Titre */
+#privacy-modal h2 {
+  color: #fff;
+  font-weight: bold;
+  text-shadow: none;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Texte principal */
+#privacy-modal .modal-text {
+  color: var(--primary-color, #00ffe7);
+  font-family: var(--font-arcade, "Press Start 2P", monospace);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* Sous-titres en gras blanc, sans glow */
+#privacy-modal .modal-text strong {
+  color: #fff;
+  font-weight: bold;
+  text-shadow: none;
+}
+
+/* Espacement */
+#privacy-modal .modal-text p {
+  margin-bottom: 1rem;
+}
+
+/* Base commune à tous les boutons */
+.btn-save,
+.btn-delete,
+.btn-privacy {
+  display: inline-block;
+  font-family: var(--font-arcade, "Press Start 2P", monospace);
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 0.8rem 2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 0.2s, border-color 0.2s;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 1px;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  min-width: 200px; /* même largeur pour l’alignement */
+  text-align: center;
+}
+
+/* Effet au hover pour tous */
+.btn-save:hover,
+.btn-delete:hover,
+.btn-privacy:hover {
+  transform: translateY(-2px);
+
+}
+
+.btn-save:hover {
+  box-shadow: 0 0 22px rgba(0,255,231,0.6);
+}
+
+/* Save (primaire) */
+.btn-save {
+  background: linear-gradient(90deg, #7f5af0 0%, #00ffe7 100%);
+  color: #0a0f1a;
+  border: none; /* comme delete/privacy, enlève le border transparent */
+  box-shadow: 0 0 32px rgba(0,255,231,0.4);
+}
+.btn-save:hover {
+  box-shadow: 0 0 22px rgba(0,255,231,0.6);
+}
+
+/* Delete (danger) — plus arcade, moins agressif */
+.btn-delete {
+  background: linear-gradient(90deg, #ff00aa 0%, #ff4d4d 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 0 12px rgba(255,0,170,0.4);
+}
+.btn-delete:hover {
+  box-shadow: 0 0 22px rgba(255,0,170,0.6);
+}
+
+/* Privacy (secondaire) — turquoise */
+.btn-privacy {
+  background: #00cfff;
+  color: #0a0f1a;
+  border: none;
+  box-shadow: 0 0 12px rgba(0,207,255,0.4);
+}
+.btn-privacy:hover {
+  box-shadow: 0 0 22px rgba(0,207,255,0.6);
+}
+
+/* === 2FA Modal Login View === */
+
+/* Titre plus grand et blanc */
+.modal-title {
+  color: white;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Boutons empilés */
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* Champ centré */
+#code-2fa.input-arcade {
+  display: block;
+  width: 380px;
+  max-width: 90%;
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+

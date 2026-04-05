@@ -1,0 +1,34 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "MVC = Model - View - Controller 🔹 1. Model (Modèle)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@babylonjs/materials": "^8.18.0",
+    "@types/node": "^20.19.7",
+    "autoprefixer": "^10.4.21",
+    "babylon": "^6.18.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.4"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^8.17.0",
+    "@babylonjs/gui": "^8.20.0",
+    "@babylonjs/loaders": "^8.17.0",
+    "@babylonjs/materials": "^8.17.0",
+    "axios": "^1.7.2",
+    "babylonjs-materials": "^8.17.0"
+  }
+}

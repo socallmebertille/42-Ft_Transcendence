@@ -1,0 +1,11 @@
+groups:
+  - name: backend_alerts
+    rules:
+      - alert: BackendDown
+        expr: up{job="backend"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "backend service is down"
+          description: "The backend service is no longer accessible from Prometheus"

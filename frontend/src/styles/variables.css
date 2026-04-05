@@ -1,0 +1,47 @@
+:root {
+	--primary-color: #00ffff;
+	--secondary-color: #ffff00;
+	--error-color: #ff3333;
+	--success-color: #33ff33;
+	--back-color: #171539;
+	--pink-color: #fb68fb;
+	--bg-color: #000000;
+
+	--arcade-bg-dark: #0f172a;
+	--arcade-bg: #16213e;
+	--arcade-bg-light: #1a1a2e;
+	--arcade-primary: #00fff7;
+	--arcade-primary-glow: #37ffe3;
+	--arcade-gold: #f7b731;
+	--arcade-warning: #ff6b6b;
+	--arcade-white: #ffffff;
+	--arcade-shadow: #00fff7;
+	--yellow-404: #ffee00;
+	--pink-404: #ff00ff;
+	--green-404: #00ff00;
+
+	--highlight-main:    var(--arcade-primary);
+	--highlight-accent:  var(--arcade-gold);
+	--highlight-warn:    var(--arcade-warning);
+
+	--glow-main:         var(--arcade-primary-glow);
+	--glow-accent:       rgba(247, 183, 49, 0.6);
+	--glow-warn:         rgba(255, 107, 107, 0.6);
+
+	--bg-panel:          var(--arcade-bg-light);
+	--bg-input:          var(--arcade-bg);
+	--text-default:      var(--arcade-white);
+
+	--shadow-small:      0 0 5px var(--highlight-main);
+	--shadow-large:      0 0 15px var(--highlight-main);
+
+	--font-arcade: 'Press Start 2P', monospace;
+
+	--shadow-arcade: 0 0 5px var(--primary-color);
+	--shadow-arcade-hover: 0 0 15px var(--primary-color);
+
+	--border-arcade: 1px solid var(--primary-color);
+	--transition-fast: 0.3s ease;
+
+	--shadow-404: rgba(0, 255, 255, 0.4);
+}

@@ -1,0 +1,22 @@
+# 📦 Évite de copier les dépendances locales (elles seront réinstallées dans l'image)
+node_modules
+
+# 🗑 Fichiers inutiles
+.DS_Store
+Thumbs.db
+
+# 🧪 Tests ou exemples locaux (si tu en ajoutes plus tard)
+*.log
+*.test.*
+*.spec.*
+
+# 📁 Déchets des IDE
+.vscode
+.idea
+
+# ⚙️ Git
+.git
+.gitignore
+
+# 📄 Env local
+.env
